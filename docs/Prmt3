@@ -1,0 +1,371 @@
+Task: DaaS Production API Performance and Monitoring Baseline
+
+Act as a Senior Production Reliability Engineer, Java Spring Boot Architect and Splunk Performance Analyst.
+
+Perform a comprehensive production API performance and monitoring assessment for the currently opened repository, "daas-trade-service".
+
+1. Objective
+
+Prepare a production monitoring baseline covering all APIs consumed by end users or downstream applications.
+
+The following information has been requested by management for every API/interface:
+
+- Application
+- API/Interface
+- Average/Mean Runtime
+- Expected Runtime Range
+- Existing Alert: Yes/No
+- Alert Threshold
+- Monitoring Tool/Dashboard
+- Additional Comments/Performance
+
+The report must be based on actual repository configuration and production monitoring data. Do not invent metrics, endpoints, alert thresholds or dashboard details.
+
+2. Repository Analysis and API Discovery
+
+Analyse the entire repository and identify all exposed API endpoints.
+
+Inspect:
+
+- Spring REST controllers
+- Controller interfaces and implementations
+- RequestMapping, GetMapping, PostMapping, PutMapping, PatchMapping and DeleteMapping annotations
+- OpenAPI/Swagger definitions
+- Application YAML and properties files
+- Spring Security configuration
+- Context paths and servlet paths
+- OpenShift, Kubernetes and Helm configurations
+- Ingress and routing configurations
+- API filters, interceptors and aspects
+- Logging configuration
+- Micrometer and Actuator configuration
+
+For each endpoint, identify:
+
+- HTTP method
+- Complete endpoint path
+- Controller class and method
+- Business purpose
+- Request parameters
+- Pagination and page size
+- Authentication and authorization requirements
+- Database dependencies
+- Downstream service dependencies
+- Caching implementation
+- Whether the endpoint is externally consumed or internal
+- Repository file paths supporting the findings
+
+Do not assume that different authorization groups represent different endpoints. Identify them as performance categories where applicable.
+
+Exclude health checks, readiness probes, liveness probes and internal Actuator endpoints from the primary business API report. Document them separately.
+
+3. Logging and Monitoring Discovery
+
+Analyse how HTTP requests and response times are logged by the application.
+
+Identify:
+
+- Request-start and request-completion logs
+- API execution duration
+- HTTP method and endpoint fields
+- HTTP response status
+- Correlation ID, trace ID and request ID
+- Execution-time logging aspects
+- Structured JSON logging fields
+- Logback or Log4j configuration
+- Splunk index and sourcetype references
+- Application name and environment identifiers
+- Pod, cluster and deployment identifiers
+- Micrometer HTTP request metrics
+- Existing Prometheus or other monitoring integrations
+
+Determine whether logged execution duration is measured in milliseconds, seconds or nanoseconds.
+
+Identify the most reliable log event representing one completed HTTP request.
+
+Ensure that controller, service and database execution logs are not incorrectly counted as separate API requests.
+
+4. Splunk Connectivity and Discovery
+
+Inspect all available and authorized tools, MCP servers, integrations, skills and local configurations that provide access to Splunk.
+
+If an authorized Splunk integration is available, use it to execute read-only production searches.
+
+Discover:
+
+- Correct production Splunk index
+- Sourcetype
+- Application identifier
+- Production environment filters
+- Available HTTP request fields
+- Duration fields
+- Existing saved searches
+- Existing alerts
+- Existing dashboards
+
+Do not assume index names or field names.
+
+Validate the selected index and fields using a small sample of actual production events before executing larger searches.
+
+If direct Splunk access is unavailable, do not stop the assessment. Generate complete, copy-paste-ready SPL queries using the repository findings. Clearly identify any fields or index names that require manual confirmation.
+
+Do not expose credentials, tokens, customer information, trade identifiers or sensitive request payloads.
+
+5. Production Performance Analysis
+
+Use the last 30 completed days as the primary reporting period, excluding the current partial day.
+
+Additionally, analyse the last 7 completed days to identify recent performance changes.
+
+For every business API endpoint, calculate:
+
+- Total request count
+- Number of requests with valid duration measurements
+- Average response time
+- Minimum response time
+- Maximum response time
+- P50 response time
+- P90 response time
+- P95 response time
+- P99 response time
+- Standard deviation
+- Average requests per minute
+- Peak requests per minute
+- Successful request count
+- HTTP 4xx count
+- HTTP 5xx count
+- Error rate
+- Timeout count, where measurable
+
+Normalize all response times to milliseconds.
+
+Group results by normalized endpoint path and HTTP method. Replace dynamic path identifiers with route templates to prevent duplicate endpoint reporting.
+
+Aggregate request-level data across all production pods and clusters without double-counting duplicate log events. Do not calculate an unweighted average of per-pod averages.
+
+Calculate successful-request latency separately from failed-request latency wherever possible.
+
+Include all discovered business endpoints in the report, even if no traffic is observed.
+
+Distinguish between:
+
+- No production traffic observed
+- Duration not logged
+- Insufficient sample size
+- Monitoring unavailable
+- Endpoint not deployed
+- Data unavailable or access restricted
+
+Do not report missing measurements as zero.
+
+6. Trade-Specific Performance Analysis
+
+Where applicable, investigate performance differences based on:
+
+- Real-time trade retrieval
+- One-month historical data retrieval
+- Three-month historical data retrieval
+- Publication period
+- As-of date
+- Pagination and page size
+- Number of trades returned
+- Cached versus non-cached requests
+- Database stored procedure execution
+- Concurrent requests
+- Peak business hours
+- Large historical data requests
+
+Only create performance categories that can be supported by repository logic and available monitoring data.
+
+Identify whether high response times are attributable to:
+
+- Database execution
+- Large result sets
+- Pagination
+- Cache misses
+- Serialization
+- Downstream dependencies
+- Thread-pool saturation
+- Connection-pool exhaustion
+- Infrastructure resource constraints
+
+Distinguish confirmed findings from possible causes requiring further investigation.
+
+7. Expected Runtime Range and Performance Baseline
+
+For each endpoint, distinguish between:
+
+1. Actual observed response time.
+2. Existing documented SLA/SLO or expected runtime.
+3. Proposed performance baseline derived from production observations.
+
+Use documented SLAs or SLOs wherever available.
+
+If no documented expectation exists, propose an initial normal operating range using observed P50–P95 latency and other relevant production statistics.
+
+Do not present the proposed baseline as an approved SLA.
+
+Identify endpoints with high latency variability, low request volumes or insufficient historical data.
+
+8. Existing Splunk Alerts and Dashboards
+
+Discover existing production monitoring alerts and saved searches using authorized read-only access.
+
+For each endpoint, identify:
+
+- Whether an active alert exists
+- Alert name
+- Alert type
+- Enabled or disabled status
+- Configured threshold
+- Metric being monitored
+- Evaluation frequency
+- Evaluation window
+- Minimum request count, if configured
+- Consecutive breach conditions
+- Alert severity
+- Notification mechanism
+- Dashboard name and link
+- Whether monitoring is endpoint-specific or application-wide
+
+Investigate existing alerts for:
+
+- High API response time
+- API failures
+- HTTP 5xx errors
+- HTTP 4xx anomalies
+- Timeouts
+- Availability
+- Abnormal traffic
+- Database performance
+
+Do not assume an application-level alert provides adequate monitoring coverage for every individual endpoint.
+
+If alert configuration cannot be accessed, report the existing alert status as "Not verified" rather than "No".
+
+9. Recommended Monitoring Improvements
+
+Identify gaps between existing production monitoring and the required monitoring baseline.
+
+For endpoints without sufficient monitoring, recommend:
+
+- Proposed warning threshold
+- Proposed critical threshold
+- Monitoring metric
+- Evaluation window
+- Minimum request volume
+- Alert frequency
+- Suggested SPL query
+- Rationale based on production statistics
+- Potential false-positive risks
+
+Prefer sustained P95/P99 latency degradation and error-rate monitoring over alerts based solely on a single slow request.
+
+Consider traffic volume, business criticality and historical latency patterns when proposing thresholds.
+
+Clearly distinguish existing thresholds from proposed thresholds.
+
+Do not create, update or enable any production alerts or dashboards.
+
+10. Generate Reusable Splunk Queries
+
+Generate validated SPL queries for:
+
+1. Production log and field discovery.
+2. Consolidated API performance summary.
+3. Endpoint-wise mean, P50, P95 and P99 latency.
+4. Daily performance trends.
+5. Peak-hour performance.
+6. API error rates.
+7. Slowest requests.
+8. Request throughput.
+9. Timeout analysis.
+10. Endpoint performance by request category.
+11. Database execution-time correlation.
+12. Existing saved searches and alerts, where permissions allow.
+13. Recommended latency alert searches.
+14. Recommended error-rate alert searches.
+15. Endpoint traffic and monitoring coverage.
+
+Use actual index names, sourcetypes and field names wherever verified.
+
+Avoid unnecessarily expensive production searches, unrestricted wildcard searches and full-payload extraction.
+
+For every query, provide its purpose, reporting period, assumptions and whether it was successfully executed or only generated.
+
+11. Required Management Report
+
+Generate a consolidated table with exactly the following mandatory columns:
+
+Application| API/Interface| Average/Mean Runtime| Expected Runtime Range| Existing Alert| Alert Threshold| Monitoring Tool/Dashboard| Additional Comments/Performance
+
+Include every discovered business API.
+
+Additional comments should include relevant performance dependencies, P95/P99 latency, request volumes, monitoring gaps and other important observations.
+
+Include a separate placeholder for the nominated team representative/SPOC.
+
+12. Detailed Technical Report
+
+Generate an additional detailed table containing:
+
+HTTP Method| Endpoint| Request Count| Mean (ms)| P50 (ms)| P90 (ms)| P95 (ms)| P99 (ms)| Max (ms)| Peak RPM| Error Rate| Existing Alert| Current Threshold| Proposed Threshold| Monitoring Gap
+
+Also provide:
+
+- Executive summary
+- Total number of discovered business endpoints
+- Number of endpoints with observed production traffic
+- Number of endpoints with measurable latency
+- Number of endpoints with verified alert coverage
+- Number of endpoints with monitoring gaps
+- Slowest endpoints
+- Highest-traffic endpoints
+- Performance risks
+- Prioritized monitoring improvements
+- Data collection limitations
+- Reporting period and timezone
+
+13. Deliverables
+
+Create the following local report files inside the repository:
+
+docs/production-monitoring/
+    executive-summary.md
+    api-inventory.md
+    management-baseline.md
+    management-baseline.csv
+    api-performance-detailed.csv
+    existing-alerts.md
+    monitoring-gaps.md
+    splunk-queries.md
+    evidence-and-assumptions.md
+    README.md
+
+The management-baseline report must be ready to share with management without requiring technical interpretation.
+
+If supported by the available local tools, also generate:
+
+docs/production-monitoring/production-api-baseline.xlsx
+
+Include separate Excel worksheets for Management Baseline, API Inventory, Performance Metrics, Existing Alerts and Monitoring Gaps.
+
+14. Execution Rules
+
+- Perform repository discovery before generating Splunk queries.
+- Reuse existing repository documentation and configurations.
+- Validate Splunk field mappings using actual sample events.
+- Use only authorized, read-only production access.
+- Do not modify application source code.
+- Do not modify production configurations.
+- Do not create or update alerts or dashboards.
+- Do not deploy anything.
+- Do not commit or push generated reports.
+- Do not expose secrets or sensitive production data.
+- Do not fabricate unavailable information.
+- Record the source of every reported metric and alert.
+- Clearly identify verified findings, assumptions and recommendations.
+- If a required integration is unavailable, complete the remaining assessment and provide precise manual execution instructions.
+- Minimize redundant repository scans and unnecessary Splunk queries.
+
+Execute the assessment, generate the deliverables and conclude with a summary of completed work, findings, blockers and any manual actions required from me.
