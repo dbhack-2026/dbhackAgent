@@ -46,9 +46,9 @@ Example:
 
 ```sql
 INSERT INTO relationships VALUES
-  ('daas-trade-manager', 'USES', 'kafka'),
-  ('daas-trade-manager', 'STORES_IN', 'sql-server'),
-  ('daas-trade-manager', 'CALLS', 'security-master');
+  ('sample-orders-service', 'USES', 'kafka'),
+  ('sample-orders-service', 'STORES_IN', 'sql-server'),
+  ('sample-orders-service', 'CALLS', 'security-master');
 ```
 
 The database is opened in SQLite read-only mode by the agent.
@@ -102,7 +102,7 @@ From the repository root, after the environment variables are set:
 python -m second_brain_agent.cli \
   --db state.db \
   --notes knowledge \
-  "Why could daas-trade-manager be experiencing Kafka delays?"
+  "Why could sample-orders-service be experiencing Kafka delays?"
 ```
 
 The default flow is now:

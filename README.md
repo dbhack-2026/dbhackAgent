@@ -1,4 +1,16 @@
-# ADK Trade and Position Agent
+# Agent Engineering Examples
+
+A collection of examples for building AI assistants around repository context and sample APIs. Use fictional data and local or sandbox services when trying them.
+
+| Example | Start here |
+| --- | --- |
+| Give an assistant repository context from Markdown and SQLite | [Second Brain agent](SECOND_BRAIN_AGENT.md) |
+| Review and validate a fictional remediation finding | [Remediation walkthrough](docs/vulnerability-remediation-demo.md) |
+| Learn how an agent selects a read-only API tool | ADK example below, or the OpenAI example archive |
+
+## ADK example: query sample trade and position APIs
+
+Extract [the ADK example archive](adk-trade-position-agent.zip) and run the commands below from its extracted directory. Supply your own demo APIs and credentials. The [OpenAI example archive](openai-trade-position-agent.zip) shows the same pattern with a different SDK.
 
 This agent accepts a natural-language prompt and uses Gemini on Vertex AI to
 choose one or both private Cloud Run APIs:
@@ -84,7 +96,7 @@ Test the deployed service:
 ```bash
 export AGENT_URL="$(gcloud run services describe "$AGENT_SERVICE"   --region="$REGION" --format='value(status.url)')"
 
-curl -X POST "$AGENT_URL/prompt"   -H "Authorization: Bearer $(gcloud auth print-identity-token)"   -H "Content-Type: application/json"   -d '{"prompt":"Show trades and positions for account A100 and product IBM","user_id":"demo"}'
+curl -X POST "$AGENT_URL/prompt"   -H "Authorization: Bearer $(gcloud auth print-identity-token)"   -H "Content-Type: application/json"   -d '{"prompt":"Show trades and positions for account A100 and product DEMO","user_id":"demo"}'
 ```
 
 ## Why tool selection works
