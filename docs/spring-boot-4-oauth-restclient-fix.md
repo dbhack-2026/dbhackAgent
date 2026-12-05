@@ -7,13 +7,13 @@ The application used a single `RestClient.Builder` annotated with `@LoadBalanced
 When the OAuth token URI was an absolute infrastructure URL such as:
 
 ```text
-https://uat2-eureka.intranet.db.com/...
+https://identity.example.com/...
 ```
 
 Spring Cloud LoadBalancer interpreted the hostname as a logical service ID and attempted to resolve it through Eureka. Because Eureka itself was still being initialized, startup failed with errors such as:
 
 ```text
-No servers available for service: uat2-eureka.intranet.db.com
+No servers available for service: identity.example.com
 Service Instance cannot be null
 BeanCurrentlyInCreationException: scopedTarget.eurekaClient
 ```
